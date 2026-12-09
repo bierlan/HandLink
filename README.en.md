@@ -74,7 +74,7 @@ Self-hosted signaling + TURN relay:
 Signaling: http://your-server:8443
 ```
 
-Uses the [HandLink](https://github.com/hhoneypot0-ui/HandLink) Docker image:
+Uses the [HandLink](https://github.com/bierlan/HandLink) Docker image:
 
 ```bash
 docker run -d --name cp-aio --network host --restart unless-stopped \

@@ -519,9 +519,9 @@ fun CertificatesScreen(store: CertificatePinStore, onBack: () -> Unit) {
     }
 }
 
-private const val GITHUB_URL = "https://github.com/hhoneypot0-ui/HandLink"
-private const val DOCS_URL = "https://github.com/hhoneypot0-ui/HandLink/docs/"
-private const val SITE_URL = "https://github.com/hhoneypot0-ui/HandLink"
+private const val GITHUB_URL = "https://github.com/bierlan/HandLink"
+private const val DOCS_URL = "https://github.com/bierlan/HandLink/docs/"
+private const val SITE_URL = "https://github.com/bierlan/HandLink"
 
 @Composable
 fun AboutScreen(onBack: () -> Unit) {
@@ -569,14 +569,14 @@ fun AboutScreen(onBack: () -> Unit) {
             SectionCard(title = "关于我们") {
                 SettingRow(
                     title = "官方网站",
-                    subtitle = "hhoneypot0-ui.github.io/HandLink",
+                    subtitle = "bierlan.github.io/HandLink",
                     icon = Icons.Outlined.Language,
                     onClick = {
                         runCatching {
                             ctx.startActivity(
                                 android.content.Intent(
                                     android.content.Intent.ACTION_VIEW,
-                                    android.net.Uri.parse("https://hhoneypot0-ui.github.io/HandLink/")
+                                    android.net.Uri.parse("https://bierlan.github.io/HandLink/")
                                 ).addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK)
                             )
                         }
@@ -584,14 +584,14 @@ fun AboutScreen(onBack: () -> Unit) {
                 )
                 SettingRow(
                     title = "GitHub 仓库",
-                    subtitle = "hhoneypot0-ui/HandLink",
+                    subtitle = "bierlan/HandLink",
                     painter = painterResource(R.drawable.ic_github),
                     onClick = {
                         runCatching {
                             ctx.startActivity(
                                 android.content.Intent(
                                     android.content.Intent.ACTION_VIEW,
-                                    android.net.Uri.parse("https://github.com/hhoneypot0-ui/HandLink")
+                                    android.net.Uri.parse("https://github.com/bierlan/HandLink")
                                 ).addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK)
                             )
                         }

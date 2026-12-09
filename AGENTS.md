@@ -39,7 +39,7 @@ app/src/main/java/com/yuyu/handlink/
 
 ## 定制说明
 
-本项目从 [HandLink](https://github.com/hhoneypot0-ui/HandLink) 定制而来，主要改动：
+本项目从 [HandLink](https://github.com/bierlan/HandLink) 定制而来，主要改动：
 
 | 项目 | 原值 | 现值 |
 |---|---|---|

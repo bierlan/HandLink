@@ -12,7 +12,7 @@ if [ -n "${GITHUB_TOKEN:-}" ]; then
     API_HEADERS+=(-H "Authorization: Bearer $GITHUB_TOKEN")
 fi
 curl "${CURL_OPTIONS[@]}" "${API_HEADERS[@]}" \
-    "https://api.github.com/repos/hhoneypot0-ui/HandLink/releases/latest" \
+    "https://api.github.com/repos/bierlan/HandLink/releases/latest" \
     -o "$TEMP_DIR/release.json"
 python3 - "$TEMP_DIR/release.json" > "$TEMP_DIR/asset.txt" <<'PYTHON'
 import json
@@ -30,7 +30,7 @@ if len(assets) != 1:
     sys.exit(f"Latest release {version} must contain exactly one {name}")
 asset = assets[0]
 url = asset.get("browser_download_url", "")
-expected_url = f"https://github.com/hhoneypot0-ui/HandLink/releases/download/{version}/{name}"
+expected_url = f"https://github.com/bierlan/HandLink/releases/download/{version}/{name}"
 if url != expected_url:
     sys.exit("Unexpected release asset download URL")
 digest = asset.get("digest") or ""
