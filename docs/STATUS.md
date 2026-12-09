@@ -75,7 +75,7 @@
 
 - 已推送：`f01a785` 首次提交。
 - **未提交**（工作区）：
-  1. `core/net/FragmentingSocketFactory.kt`（新增）+ `HttpClientFactory.kt`：修复 app.github.com/hhoneypot0-ui/HandLink:8899 无法登录
+  1. `core/net/FragmentingSocketFactory.kt`（新增）+ `HttpClientFactory.kt`：修复 app.github.com/bierlan/HandLink:8899 无法登录
   2. 登录页去掉“卡密连接”，增加“记住密码”：`ui/login/*`、`data/auth/SessionRepository.kt`、`ui/MainActivity.kt`，删除 `CardRedeemResult` / `redeemCard` / `Parsers.cardRedeem`
   3. 投屏页设备侧边栏：`ui/stream/DeviceDrawer.kt`（新增）、`StreamViewModel.kt`、`StreamScreen.kt`、`StreamControls.kt`（悬浮球长按 + `DrawerHandle`）、`StreamTools.kt`、`StreamActivity.kt`
   4. `docs/`、`AGENTS.md`（本次新增）

@@ -44,13 +44,13 @@ private val FEEDBACK_TYPES = listOf(
     "other" to "📌 其它",
 )
 
-private const val FEEDBACK_URL = "https://license.github.com/hhoneypot0-ui/HandLink/api/feedback"
+private const val FEEDBACK_URL = "https://license.github.com/bierlan/HandLink/api/feedback"
 
 /** 本地提交冷却，减少误触重复提交（服务端另有 IP 60s/24h 频控与蜜罐反爬） */
 private var lastFeedbackSubmitAt = 0L
 
 /**
- * 意见反馈弹窗：复用 web-app 的 webhook 通道（license.github.com/hhoneypot0-ui/HandLink/api/feedback → 企业微信机器人）。
+ * 意见反馈弹窗：复用 web-app 的 webhook 通道（license.github.com/bierlan/HandLink/api/feedback → 企业微信机器人）。
  * 防滥用：
  *  - 客户端：honeypot 恒空、内容 5–1000 字、本地 30s 提交冷却；
  *  - 服务端：honeypot 命中静默伪装成功、IP 60s/24h 频控、长度校验（真正的防线）。

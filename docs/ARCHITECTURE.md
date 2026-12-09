@@ -27,7 +27,7 @@
 - `ServerEndpoint`：宽松解析用户输入（缺协议默认 https，缺端口默认 8443，支持 IPv6，拒绝 `user:pass@host`）。`key` 用于证书固定。
 - `HttpClientFactory`：所有 OkHttpClient 派生自同一根 client（共享连接池）；按端点缓存，REST 与 WebSocket 各一份（WS 无读超时 + 25s ping）。
 - **TLS 信任**（`PinningTrustManager` + `CertificatePinStore`）：先走系统 CA；失败时仅当叶子证书 SHA-256 与用户确认过的指纹一致才放行（TOFU）。证书变更会抛出 `UntrustedCertificateException(changed=true)`，UI 红色警告。不存在任何“信任所有证书”的路径。`network_security_config.xml` 只信任系统 CA，不信任用户安装的 CA。
-- `FragmentingSocketFactory`：把 TLS ClientHello 拆成两个 TCP 段（间隔 10ms）发送。原因：部分网络（实测 app.github.com/hhoneypot0-ui/HandLink:8899 的出口/网关）对“单包内携带 SNI 的 ClientHello”直接断连；浏览器的 ~1.5KB 后量子 ClientHello 天然跨包不受影响，Android 的 ~0.5KB 单包被拦。只在 HTTPS/WSS 客户端启用。
+- `FragmentingSocketFactory`：把 TLS ClientHello 拆成两个 TCP 段（间隔 10ms）发送。原因：部分网络（实测 app.github.com/bierlan/HandLink:8899 的出口/网关）对“单包内携带 SNI 的 ClientHello”直接断连；浏览器的 ~1.5KB 后量子 ClientHello 天然跨包不受影响，Android 的 ~0.5KB 单包被拦。只在 HTTPS/WSS 客户端启用。
 - `SecureStore`：Android Keystore AES-256-GCM 加密的 SharedPreferences。存登录 token、记住的密码。Keystore 失效时清空数据退化为“需重新登录”。
 - `ApiException`：密封类，统一网络/HTTP/业务/解析/证书错误，UI 只按子类处理。
 
